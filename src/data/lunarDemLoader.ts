@@ -53,8 +53,8 @@ export async function loadRealDem(): Promise<{ grid: Grid; meta: RegionMeta } | 
       height: payload.rows,
       areaCovered: `${payload.rows * payload.sourceResolution} m × ${payload.cols * payload.sourceResolution} m`,
       totalCells: payload.rows * payload.cols,
-      coordinateSystem: 'Selenographic (IAU WGCCRE 2015)',
-      generatedBy: 'Real LOLA/LROC DEM import'
+      coordinateSystem: 'Simple Cylindrical Moon',
+      generatedBy: 'NASA LRO / LOLA'
     }
 
     return { grid, meta }
