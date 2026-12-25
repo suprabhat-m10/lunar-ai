@@ -83,3 +83,64 @@ export function loadBenchmarkDem(): { grid: Grid; meta: RegionMeta } {
     } as RegionMeta
   }
 }
+
+/** Load the higher-density NASA LOLA LDEM-512 80x80 source crop. */
+export async function loadRealDem80(): Promise<{ grid: Grid; meta: RegionMeta } | null> {
+  try {
+    const rawPayload = await import('./real_lunar_dem_80.json')
+    const payload = rawPayload.default as DemPayload
+
+    if (
+      payload.rows !== 80 ||
+      payload.cols !== 80 ||
+      payload.values.length !== payload.rows * payload.cols
+    ) {
+      throw new Error('NASA LDEM-512 payload dimensions or value count are invalid.')
+    }
+
+    let min = Infinity
+    let max = -Infinity
+    const values = new Float32Array(payload.values.length)
+
+    for (let i = 0; i < payload.values.length; i++) {
+      const value = payload.values[i]
+      if (!Number.isFinite(value)) {
+        throw new Error(`Invalid elevation value at index ${i}.`)
+      }
+      values[i] = value
+      if (value < min) min = value
+      if (value > max) max = value
+    }
+
+    const grid: Grid = {
+      rows: payload.rows,
+      cols: payload.cols,
+      values,
+      resolution: payload.sourceResolution,
+      bounds: payload.bounds,
+      min,
+      max,
+    }
+
+    const meta: RegionMeta = {
+      name: payload.name,
+      dataType: payload.dataType,
+      instrumentRef: payload.instrumentRef,
+      sourceResolution: payload.sourceResolution,
+      targetResolutionM: payload.sourceResolution / 5,
+      cellSizeM: payload.sourceResolution,
+      width: payload.cols,
+      height: payload.rows,
+      areaCovered: `${payload.rows * payload.sourceResolution} m × ${payload.cols * payload.sourceResolution} m`,
+      totalCells: payload.rows * payload.cols,
+      coordinateSystem: 'Simple Cylindrical Moon',
+      generatedBy: 'NASA LRO / LOLA LDEM-512',
+      bodyName: 'Moon',
+    }
+
+    return { grid, meta }
+  } catch (err) {
+    console.error('Failed to load NASA LDEM-512 80x80 DEM data', err)
+    return null
+  }
+}

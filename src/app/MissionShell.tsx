@@ -8,7 +8,7 @@
  *   3. Active stage content area
  */
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Layers, Zap, BarChart2, AlertTriangle, Target, Navigation2,
   LayoutDashboard, ChevronRight
@@ -51,6 +51,11 @@ function StageView({ stage }: { stage: PipelineStage }) {
 
 export function MissionShell() {
   const store = useMissionStore()
+
+  // Load real NASA LOLA terrain automatically when the mission opens.
+  useEffect(() => {
+    void store.loadData('REAL_LOLA')
+  }, [store.loadData])
   const [showDashboard, setShowDashboard] = useState(false)
 
   const currentStageIdx = selectStageIndex(store)
@@ -115,7 +120,15 @@ export function MissionShell() {
         {/* Action Buttons & Selector */}
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <select
-            value={regionMeta?.dataType.includes('BENCHMARK') ? 'BENCHMARK' : regionMeta?.dataType.includes('REAL') ? 'REAL_LOLA' : 'SYNTHETIC'}
+            value={
+              regionMeta?.dataType.includes('BENCHMARK')
+                ? 'BENCHMARK'
+                : regionMeta?.dataType.includes('LDEM-512')
+                  ? 'REAL_LOLA_80'
+                  : regionMeta?.dataType.includes('REAL')
+                    ? 'REAL_LOLA'
+                    : 'SYNTHETIC'
+            }
             onChange={(e) => store.loadData(e.target.value as any)}
             style={{ 
               background: 'var(--color-bg-base)', color: 'var(--color-text-primary)', 
@@ -124,7 +137,8 @@ export function MissionShell() {
             }}
           >
             <option value="BENCHMARK">5m DEM BENCHMARK</option>
-            <option value="REAL_LOLA">NASA LOLA — 118m REAL DATA</option>
+            <option value="REAL_LOLA">NASA LOLA — 118m REAL DATA (40×40)</option>
+            <option value="REAL_LOLA_80">NASA LOLA LDEM-512 — 59m REAL DATA (80×80)</option>
             <option value="SYNTHETIC">SYNTHETIC DEM</option>
           </select>
           <button
