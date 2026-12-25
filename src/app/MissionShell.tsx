@@ -114,16 +114,18 @@ export function MissionShell() {
           <StatusCell label="REGION"
             value={regionMeta ? regionMeta.name : '—'} mono />
           <StatusCell label="ELEVATION UNITS"
-            value="Metres (m)" mono />
+            value={regionMeta?.elevationUnits || 'Metres (m)'} mono />
         </div>
 
         {/* Action Buttons & Selector */}
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <select
             value={
-              regionMeta?.dataType.includes('BENCHMARK')
-                ? 'BENCHMARK'
-                : 'SYNTHETIC'
+              regionMeta?.instrumentRef.includes('TMC-2')
+                ? 'ISRO_TMC2'
+                : regionMeta?.dataType.includes('BENCHMARK')
+                  ? 'BENCHMARK'
+                  : 'SYNTHETIC'
             }
             onChange={(e) => store.loadData(e.target.value as any)}
             style={{ 
@@ -133,6 +135,7 @@ export function MissionShell() {
             }}
           >
             <option value="BENCHMARK">5m DEM BENCHMARK</option>
+            <option value="ISRO_TMC2">ISRO TMC-2 · RAW DN</option>
             <option value="SYNTHETIC">SYNTHETIC DEM</option>
           </select>
           <button

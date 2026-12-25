@@ -16,6 +16,7 @@ import type {
   MissionState,
 } from '../types'
 import { loadMockDem, loadBenchmarkDem } from '../data/lunarDemLoader'
+import { loadIsroTmc2Crop } from '../data/isroTmc2Loader'
 
 interface MissionActions {
   advanceStage:           () => void
@@ -27,7 +28,7 @@ interface MissionActions {
   setSelectedLandingZone: (zone: LandingZone) => void
   setNavigationPlan:      (plan: NavigationPlan) => void
   resetMission:           () => void
-  loadData:               (type: 'BENCHMARK' | 'SYNTHETIC') => Promise<void>
+  loadData:               (type: 'BENCHMARK' | 'SYNTHETIC' | 'ISRO_TMC2') => Promise<void>
 }
 
 export const STAGE_ORDER: PipelineStage[] = [
@@ -58,12 +59,16 @@ export const useMissionStore = create<MissionState & MissionActions>((set, get) 
   ...initialState,
 
   advanceStage: () => {
+    if (get().regionMeta?.calibrationStatus === 'UNVERIFIED') return
     const idx = STAGE_ORDER.indexOf(get().currentStage)
     if (idx < STAGE_ORDER.length - 1)
       set({ currentStage: STAGE_ORDER[idx + 1] })
   },
 
-  goToStage: (stage) => set({ currentStage: stage }),
+  goToStage: (stage) => {
+    if (get().regionMeta?.calibrationStatus === 'UNVERIFIED' && stage !== 'terrain') return
+    set({ currentStage: stage })
+  },
 
   setSuperResolvedGrid: (grid, meta) =>
     set({ superResolvedGrid: grid, superResMeta: meta }),
@@ -78,11 +83,14 @@ export const useMissionStore = create<MissionState & MissionActions>((set, get) 
   resetMission: () => set({ ...initialState }),
 
   loadData: async (type) => {
-    let data;
-    if (type === 'BENCHMARK') {
-      data = loadBenchmarkDem()
-    } else {
-      data = loadMockDem()
+    let data
+    try {
+      if (type === 'BENCHMARK') data = loadBenchmarkDem()
+      else if (type === 'ISRO_TMC2') data = await loadIsroTmc2Crop()
+      else data = loadMockDem()
+    } catch (error) {
+      console.error('Failed to load selected lunar dataset', error)
+      return
     }
 
     if (data) {

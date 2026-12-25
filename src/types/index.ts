@@ -23,6 +23,8 @@ export interface RegionMeta {
   coordinateSystem: string
   generatedBy: string
   bodyName?: string
+  calibrationStatus?: 'VERIFIED' | 'UNVERIFIED'
+  elevationUnits?: string
 }
 
 /** A single cell in a terrain or derived grid */

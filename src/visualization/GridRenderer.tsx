@@ -83,9 +83,10 @@ export function GridRenderer({
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const v = values[r * cols + c]
+        const invalid = !Number.isFinite(v)
 
-        // Normalise value → palette index in [0, stops-1]
-        const t    = Math.max(0, Math.min(1, (v - vMin) / vRange))
+        // NoData cells use a neutral dark fill instead of entering the palette.
+        const t = invalid ? 0 : Math.max(0, Math.min(1, (v - vMin) / vRange))
         const fi   = t * (paletteRGB.length - 1)
         const lo   = Math.floor(fi)
         const hi   = Math.min(lo + 1, paletteRGB.length - 1)
@@ -94,9 +95,9 @@ export function GridRenderer({
         // Interpolate between two nearest palette stops
         const [r0, g0, b0] = paletteRGB[lo]
         const [r1, g1, b1] = paletteRGB[hi]
-        const pr = Math.round(r0 + (r1 - r0) * frac)
-        const pg = Math.round(g0 + (g1 - g0) * frac)
-        const pb = Math.round(b0 + (b1 - b0) * frac)
+        const pr = invalid ? 30 : Math.round(r0 + (r1 - r0) * frac)
+        const pg = invalid ? 38 : Math.round(g0 + (g1 - g0) * frac)
+        const pb = invalid ? 50 : Math.round(b0 + (b1 - b0) * frac)
 
         // Write each pixel of the cell block
         for (let pr2 = 0; pr2 < cellSize; pr2++) {

@@ -15,6 +15,8 @@ export function MissionOverview() {
 
   if (!sourceGrid) return null
 
+  const isUncalibrated = regionMeta?.calibrationStatus === 'UNVERIFIED'
+  const valueUnit = isUncalibrated ? 'DN' : 'm'
   const elevRange = sourceGrid.max - sourceGrid.min
 
   return (
@@ -51,7 +53,7 @@ export function MissionOverview() {
               <Layers size={11} /> SOURCE DEM PREVIEW
             </div>
             <span className="label-tag" style={{ color: 'var(--color-accent)' }}>
-              {regionMeta?.sourceResolution || 5} m/px
+              {regionMeta?.sourceResolution || 5} m nominal sampling
             </span>
           </div>
 
@@ -76,7 +78,7 @@ export function MissionOverview() {
             minHeight: 28,
           }} className="mono">
             {hovered
-              ? `R:${hovered.row.toString().padStart(2, '0')}  C:${hovered.col.toString().padStart(2, '0')}  Δh: ${hovered.value > 0 ? '+' : ''}${hovered.value.toFixed(1)} m`
+              ? `R:${hovered.row.toString().padStart(2, '0')}  C:${hovered.col.toString().padStart(2, '0')}  ${isUncalibrated ? 'DN' : 'Δh'}: ${Number.isFinite(hovered.value) ? `${hovered.value.toFixed(1)} ${valueUnit}` : 'NoData'}`
               : 'Hover over terrain to inspect elevation'}
           </div>
 
@@ -103,8 +105,10 @@ export function MissionOverview() {
             <MetaRow label="Data type"   value={regionMeta?.dataType || 'Unknown'} />
             <MetaRow label="Area"        value={regionMeta?.areaCovered || 'Unknown'} />
             <MetaRow label="Grid cells"  value={regionMeta?.totalCells?.toLocaleString() || 'Unknown'} />
-            <MetaRow label="Src res."    value={`${regionMeta?.sourceResolution || 5} m/px`} />
-            <MetaRow label="Target res." value={`${regionMeta?.targetResolutionM || 1} m/px`} />
+            <MetaRow label="Grid sampling" value={`${regionMeta?.sourceResolution || 5} m nominal`} />
+            <MetaRow label="Calibration" value={regionMeta?.calibrationStatus || 'Not specified'} />
+            <MetaRow label="Sample units" value={regionMeta?.elevationUnits || 'Metres (m)'} />
+            <MetaRow label="Target res." value={isUncalibrated ? 'Unavailable pending calibration' : `${regionMeta?.targetResolutionM || 1} m/cell`} />
           </div>
 
           {/* Bounding box */}
@@ -119,11 +123,11 @@ export function MissionOverview() {
           {/* Elevation statistics */}
           <div className="panel" style={{ padding: 14 }}>
             <div className="label-tag" style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 12 }}>
-              <BarChart2 size={11} /> ELEVATION STATISTICS
+              <BarChart2 size={11} /> {isUncalibrated ? 'RAW SAMPLE STATISTICS' : 'ELEVATION STATISTICS'}
             </div>
-            <MetaRow label="Min"   value={`${sourceGrid.min.toFixed(1)} m`} mono />
-            <MetaRow label="Max"   value={`${sourceGrid.max.toFixed(1)} m`} mono />
-            <MetaRow label="Range" value={`${elevRange.toFixed(1)} m`} mono accent />
+            <MetaRow label="Min" value={`${sourceGrid.min.toFixed(1)} ${valueUnit}`} mono />
+            <MetaRow label="Max" value={`${sourceGrid.max.toFixed(1)} ${valueUnit}`} mono />
+            <MetaRow label="Range" value={`${elevRange.toFixed(1)} ${valueUnit}`} mono accent />
             <MetaRow label="Dims"  value={`${sourceGrid.rows} × ${sourceGrid.cols} cells`} mono />
           </div>
 
