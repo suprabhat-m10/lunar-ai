@@ -52,9 +52,9 @@ function StageView({ stage }: { stage: PipelineStage }) {
 export function MissionShell() {
   const store = useMissionStore()
 
-  // Load real NASA LOLA terrain automatically when the mission opens.
+  // Start with synthetic terrain until verified Chandrayaan-2 data is integrated.
   useEffect(() => {
-    void store.loadData('REAL_LOLA')
+    void store.loadData('SYNTHETIC')
   }, [store.loadData])
   const [showDashboard, setShowDashboard] = useState(false)
 
@@ -123,11 +123,7 @@ export function MissionShell() {
             value={
               regionMeta?.dataType.includes('BENCHMARK')
                 ? 'BENCHMARK'
-                : regionMeta?.dataType.includes('LDEM-512')
-                  ? 'REAL_LOLA_80'
-                  : regionMeta?.dataType.includes('REAL')
-                    ? 'REAL_LOLA'
-                    : 'SYNTHETIC'
+                : 'SYNTHETIC'
             }
             onChange={(e) => store.loadData(e.target.value as any)}
             style={{ 
@@ -137,8 +133,6 @@ export function MissionShell() {
             }}
           >
             <option value="BENCHMARK">5m DEM BENCHMARK</option>
-            <option value="REAL_LOLA">NASA LOLA — 118m REAL DATA (40×40)</option>
-            <option value="REAL_LOLA_80">NASA LOLA LDEM-512 — 59m REAL DATA (80×80)</option>
             <option value="SYNTHETIC">SYNTHETIC DEM</option>
           </select>
           <button

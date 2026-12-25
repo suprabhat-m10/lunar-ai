@@ -15,7 +15,7 @@ import type {
   PipelineStage,
   MissionState,
 } from '../types'
-import { loadMockDem, loadRealDem, loadRealDem80, loadBenchmarkDem } from '../data/lunarDemLoader'
+import { loadMockDem, loadBenchmarkDem } from '../data/lunarDemLoader'
 
 interface MissionActions {
   advanceStage:           () => void
@@ -27,7 +27,7 @@ interface MissionActions {
   setSelectedLandingZone: (zone: LandingZone) => void
   setNavigationPlan:      (plan: NavigationPlan) => void
   resetMission:           () => void
-  loadData:               (type: 'BENCHMARK' | 'REAL_LOLA' | 'REAL_LOLA_80' | 'SYNTHETIC') => Promise<void>
+  loadData:               (type: 'BENCHMARK' | 'SYNTHETIC') => Promise<void>
 }
 
 export const STAGE_ORDER: PipelineStage[] = [
@@ -81,10 +81,6 @@ export const useMissionStore = create<MissionState & MissionActions>((set, get) 
     let data;
     if (type === 'BENCHMARK') {
       data = loadBenchmarkDem()
-    } else if (type === 'REAL_LOLA') {
-      data = await loadRealDem()
-    } else if (type === 'REAL_LOLA_80') {
-      data = await loadRealDem80()
     } else {
       data = loadMockDem()
     }
