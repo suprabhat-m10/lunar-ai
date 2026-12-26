@@ -269,6 +269,81 @@ against LOLA tracks across products/track comparisons. These
 differences combine errors from the LROC DTM and LOLA and are
 not a standalone accuracy estimate for this tile.
 
+### BOOSTIMPCT1 product-specific assessment
+
+The BOOSTIMPCT1 product README was retrieved and inspected on
+2026-12-26. It identifies the product as the Booster Impact Site
+Near Hertzsprung D, generated from LROC NAC stereo observations:
+
+- Source images: M1413643123 L/R and M1413650152 L/R.
+- Observation interval: 2022-07-28 10:24:16 to 12:21:57.
+- DTM creation date: 2023-06-22.
+- Nominal DTM post spacing: 3.0 m.
+- Reported SOCET SET precision error: 2.84 m.
+- LOLA-track RMS differences: 2.63 m to 17.0 m.
+
+The README explicitly states that the LOLA-track RMS combines
+errors from the LOLA points and the DTM. It is not a standalone
+absolute vertical-accuracy estimate for this tile. A small northern
+portion was removed because of high offsets against overlying
+LOLA tracks.
+
+The README also identifies potential DTM artifacts: processing
+boxes, seams between stereo models, faceted areas where image
+correlation failed and interpolation was required, and elevation
+noise. These require visual and confidence-aware screening.
+
+The confidence lookup defines:
+- 0: NoData / outside stereo overlap.
+- 1: Shadowed.
+- 2: Saturated.
+- 3: Suspicious, including edges, corners and failed correlations.
+- 4: Interpolated or extrapolated.
+- 10–14: Successful correlations.
+- 15: Manually edited.
+
+For the inspected local products, the DTM and confidence rasters
+have matching dimensions (4635 x 16667), CRS, origin and 3 m
+pixel spacing. Their NoData values are respectively approximately
+-3.402823e38 and 0. The confidence raster must remain paired with
+the DTM; classes 10–14 are candidate correlated observations,
+not a guarantee of uniform accuracy.
+
+The preliminary geographic overlap diagnostic identified
+27,345,411 TMC-2 pixel centres inside the LROC grid, with
+16,295,180 paired valid TMC-2/LROC DTM/confidence samples:
+15,505,710 in confidence classes 10–14 and 789,470 in class 3.
+These are coverage counts, not independent observations or
+validated training pairs. No elevation comparison, resampling,
+vertical correction or registration shift was applied.
+
+The LROC stereo image measurements are independent of the
+TMC-2 imaging source. However, the README states that the
+BOOSTIMPCT1 products are tied to LOLA elevations. Independence
+of the image observations therefore does not establish
+independence of vertical control. The relationship between
+LOLA control used for BOOSTIMPCT1 and the control underlying
+TMC-2 orbit 1125 remains unresolved.
+
+Accordingly, BOOSTIMPCT1 is a conditional candidate for
+confidence-masked relative morphology and terrain-structure
+investigation. Classes 10–14 may be retained as candidate
+correlated pixels, with artifact screening and documented
+limitations. Do not interpret the 2.84 m precision statistic
+or the 2.63–17.0 m combined LOLA/DTM RMS as per-pixel absolute
+vertical accuracy.
+
+Absolute-elevation validation and supervised training-pair
+generation remain blocked pending product-level vertical
+compatibility, TMC-2 accuracy-statistic provenance and vertical
+control-independence assessment.
+
+Local evidence:
+- ~/Downloads/NAC_DTM_BOOSTIMPCT1_README.TXT
+- ~/Downloads/NAC_DTM_BOOSTIMPCT1_CONF.IMG
+- ~/Downloads/NAC_DTM_BOOSTIMPCT1_E053N2345.IMG
+- Henriksen et al. (2016), DOI: 10.1016/j.icarus.2016.05.012.
+
 ### TMC-2 SIS accuracy metadata investigation
 
 The TMC-2 Archive Software Interface Specification (July 2020,
