@@ -344,6 +344,51 @@ Local evidence:
 - ~/Downloads/NAC_DTM_BOOSTIMPCT1_E053N2345.IMG
 - Henriksen et al. (2016), DOI: 10.1016/j.icarus.2016.05.012.
 
+### BOOSTIMPCT1 visual and spatial artifact screening
+
+A further confidence-aware visual and numerical screening was
+performed on 2026-12-26 using the local DTM and confidence rasters.
+
+- The browse shaded-relief image showed broadly continuous terrain.
+  The browse confidence image showed spatially varying coverage.
+  Neither browse image established a definite internal seam.
+- Confidence class 4 (interpolated/extrapolated) was absent from
+  the inspected confidence raster. This does not prove that no
+  interpolation-related artifacts exist; the confidence map is
+  not a complete artifact detector.
+- Valid confidence coverage varied spatially. Interior 100-row
+  bands were generally around 62–65%, with lower coverage near
+  raster boundaries. These changes were not treated as seam
+  evidence because footprint and confidence-mask boundaries
+  affect the counts.
+- Adjacent-row signed elevation differences showed broad
+  spatial trends. A 101-boundary rolling-median detrending
+  produced residual MAD of 0.0151 m and 95th-percentile
+  absolute residual of 0.0674 m. The largest inspected residual
+  magnitude was approximately 0.169 m.
+- Ten-column-block checks around rows 12640–12660 and
+  15445–15465 showed opposite difference signs across
+  different column blocks and gradual variation across rows.
+  This pattern is more consistent with spatial terrain geometry
+  interacting with the raster row direction than with a
+  coherent, cross-track horizontal elevation step.
+- Some column blocks had no valid confidence-qualified pairs
+  because of the footprint/mask. Conclusions apply only to
+  observed valid coverage.
+
+No coherent stereo seam was detected by these diagnostics in
+the two inspected regions. This is not proof that the full DTM
+contains no seams or other local artifacts. No pixels were
+removed, edited, resampled or vertically corrected. The original
+DTM and confidence mask remain unchanged.
+
+BOOSTIMPCT1 therefore remains a conditional candidate for
+confidence-masked relative morphology investigation only.
+Absolute-elevation validation and supervised training-pair
+generation remain blocked pending resolution of TMC-2 vertical
+accuracy provenance and product-level vertical-control
+compatibility.
+
 ### TMC-2 SIS accuracy metadata investigation
 
 The TMC-2 Archive Software Interface Specification (July 2020,
