@@ -353,11 +353,36 @@ The two JSON reports were inspected on 2026-12-26. They describe
 the same source dimensions and valid-pixel count. Their output
 rasters were generated outside Git.
 
-The original gradient, local-relief and roughness diagnostic
-generators were not found in the current repository or the
-searched temporary directories. Their statistics above are
-retained as historical measured results; this document does not
-claim to regenerate them.
+The native TMC-2 gradient, multiscale local-relief and
+plane-detrended roughness assessment is now reproducible through:
+
+- `ml/assess_tmc2_terrain_metrics.py`
+- `/tmp/tmc2_terrain_metrics/native_tmc2_terrain_metrics_report.json`
+
+The assessment was executed against the original native DEM on
+2026-12-26. It processed all 162,294 rows and 871,681,074 grid
+cells using 128-row chunks. The source contains 526,400,026 valid
+pixels and 345,281,048 NoData pixels.
+
+Execution completed in 184.84 seconds with a measured peak
+process RSS of 1.327 GiB. The script reports read-only source
+processing and writes the JSON report outside Git.
+
+Global gradient, local-relief and roughness support counts,
+percentile intervals, exact maxima and gradient threshold counts
+were compared against the previously verified measurements.
+All compared values matched. Synthetic tests also passed, with
+a maximum least-squares comparison difference of
+6.848877021070621e-10 and zero Horn-gradient test error.
+
+Histogram bins expand dynamically and have no fixed upper
+ceiling. `histogram_discarded_count: 0` therefore records that
+no metric values were discarded by histogram capacity limits;
+it is not an independent data-quality check.
+
+The JSON report is an execution artifact outside the repository.
+The script is the reproducible implementation; the consolidated
+measurements and validation results are documented above.
 
 ## 13. Decision gate
 
