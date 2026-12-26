@@ -1,0 +1,87 @@
+{
+  "audit": {
+    "name": "TMC-2 native DEM source integrity",
+    "created_utc": "2026-12-26T15:24:35.700666+00:00",
+    "script": "ml/assess_tmc2_source_integrity.py",
+    "chunk_rows": 512,
+    "read_only": true
+  },
+  "source": {
+    "path": "~/Downloads/LunarAI-ISRO-raw/extracted/tmc2/data/derived/20191125/ch2_tmc_ndn_20191125T0749024692_d_dtm_d18.tif",
+    "size_bytes": 1744661311,
+    "modified_utc": "2022-12-16T22:32:10+00:00"
+  },
+  "metadata": {
+    "width": 5371,
+    "height": 162294,
+    "band_count": 1,
+    "dtype": "int16",
+    "nodata": -32768.0,
+    "crs": "GEOGCS[\"SelenoGraphic\",DATUM[\"Moon Spheroid\",SPHEROID[\"Moon Spheroid\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+    "crs_wkt": "GEOGCS[\"SelenoGraphic\",DATUM[\"Moon Spheroid\",SPHEROID[\"Moon Spheroid\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+    "transform": [
+      0.0001666,
+      0.0,
+      234.1348831071402,
+      0.0,
+      -0.0001666,
+      27.829905602523983,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "bounds": [
+      234.1348831071402,
+      0.7917252025239812,
+      235.02969170714022,
+      27.829905602523983
+    ],
+    "resolution_angular": [
+      0.0001666,
+      0.0001666
+    ],
+    "scales": [
+      1.0
+    ],
+    "offsets": [
+      0.0
+    ],
+    "units": [
+      null
+    ],
+    "block_shapes": [
+      [
+        1,
+        5371
+      ]
+    ],
+    "dataset_tags": {
+      "AREA_OR_POINT": "Area"
+    }
+  },
+  "integrity": {
+    "total_pixels": 871681074,
+    "valid_pixels": 526400026,
+    "nodata_pixels": 345281048,
+    "valid_percent": 60.38906220418868,
+    "nodata_percent": 39.61093779581132,
+    "minimum_stored_value": -915,
+    "maximum_stored_value": 6448,
+    "mean_stored_value": 2546.2993107754887,
+    "population_std_stored_value": 1326.3250632983204
+  },
+  "checks": {
+    "dimensions_match_expected": true,
+    "dtype_matches_expected": true,
+    "nodata_matches_expected": true,
+    "pixel_count_balances": true,
+    "valid_pixels_present": true
+  },
+  "all_checks_passed": true,
+  "interpretation": [
+    "Stored elevation units are not established by this audit.",
+    "Statistics describe stored values, not calibrated metres.",
+    "This audit does not assess effective spatial resolution.",
+    "The source raster is never modified."
+  ]
+}
