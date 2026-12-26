@@ -212,17 +212,27 @@ descriptors. None should independently determine a hazard label.
 The following issues remain unresolved and must accompany any
 downstream model or map:
 
-1. Source vertical units and height convention have not been
-   independently established.
-2. The source metadata reports unusually large height-accuracy
-   standard-deviation and RMSE values; these cannot be ignored
-   or silently treated as typographical errors.
-3. Planimetric accuracy may vary where lunar control is inadequate.
-4. Effective spatial resolution has not been independently
+1. Mission-level documentation supports a spherical lunar
+   reference surface with mean radius 1,737,400 m for TMC-2
+   processing. LROC processing documentation indicates that its
+   NAC DTM samples are elevation offsets to which this reference
+   radius is added when expressing lunar radius. This supports
+   provisional compatibility of the nominal reference surface,
+   but does not establish complete product-level vertical
+   compatibility or absolute accuracy.
+2. The TMC-2 orbit 1125 XML reports height-accuracy standard
+   deviation of 2,191.0 m and RMSE of 3,001.180101 m. These
+   unusually large values remain unexplained and must not be
+   ignored, silently corrected or treated as typographical errors.
+3. The exact per-product vertical sample convention and the
+   meaning/applicability of those accuracy fields remain
+   unresolved for this acquisition.
+4. Planimetric accuracy may vary where lunar control is inadequate.
+5. Effective spatial resolution has not been independently
    established.
-5. Terrain metrics use stored elevation values and are not
+6. Terrain metrics use stored elevation values and are not
    calibrated physical hazard measurements.
-6. A 1 m output grid is a grid-spacing target, not proof of
+7. A 1 m output grid is a grid-spacing target, not proof of
    1 m observed spatial detail.
 
 ## 11. Independent reference data
@@ -230,17 +240,61 @@ downstream model or map:
 The available LROC NAC DTM tile has nominal 3 m/pixel sampling.
 It is not a true 1 m reference.
 
-Its vertical units and height convention have not been established
-as compatible with TMC-2. Raw elevation differences must therefore
-not be reported as calibrated vertical errors.
+### Vertical reference investigation
 
-The LROC confidence raster must be retained when any future
-comparison is performed. Shadowed, saturated, suspicious,
+Mission-level ISRO/SAC documentation describes TMC-2 DEM heights
+with respect to a spherical Moon of mean radius 1,737,400 m.
+LROC NAC processing documentation instructs users to add
+1,737,400 m to DTM samples when expressing lunar radius. These
+sources support provisional compatibility of the nominal lunar
+reference surface.
+
+This is not sufficient to certify absolute vertical compatibility
+for the specific TMC-2 orbit 1125 and LROC BOOSTIMPCT1 products.
+The TMC-2 GeoTIFF/XML do not resolve the exact sample convention
+or explain the reported height-accuracy standard deviation
+(2,191.0 m) and RMSE (3,001.180101 m).
+
+The LROC README reports RMS differences of 2.63 m to 17.0 m
+against LOLA tracks across products/track comparisons. These
+differences combine errors from the LROC DTM and LOLA and are
+not a standalone accuracy estimate for this tile.
+
+### TMC-2 auxiliary archive investigation
+
+The archive-level `miscellaneous/readme.txt` identifies the
+auxiliary files as spacecraft geometry and illumination telemetry:
+
+- `.oat`: orbit, position, velocity, attitude, viewing geometry
+  and orbit number; records are supplied every 512 ms.
+- `.oath`: OAT header, time coverage, record count, attitude source
+  and Earth-/Moon-centred mission phase.
+- `.lbr`: lunar position/velocity and libration angles.
+- `.spm`: lunar position/velocity and solar-angle parameters.
+
+The archive contains no `geometry/` directory or separate
+acquisition-specific technical report. These auxiliary files do
+not provide stereo matching residuals, DEM control-point height
+residuals or per-pixel vertical uncertainty. They do not explain
+the orbit 1125 accuracy fields.
+
+### Comparison restrictions
+
+The preliminary raw TMC-2/LROC elevation differences remain
+uncalibrated sample-value residuals, not calibrated vertical
+errors. Do not use them to claim absolute accuracy or to generate
+supervised elevation targets.
+
+The LROC confidence raster must be retained in any future
+comparison. Shadowed, saturated, suspicious,
 interpolated/extrapolated and successfully correlated classes
 must not be treated as equivalent-quality observations.
 
-Independent reference compatibility remains a gate before
-training-pair generation and model validation.
+LROC may be used for carefully masked relative morphology and
+terrain-structure investigation, with the limitations above
+explicitly reported. Quantitative absolute-elevation validation
+and training-pair generation remain blocked pending resolution
+of the TMC-2 accuracy metadata and product-level compatibility.
 
 ## 12. Provenance and artifacts
 
@@ -277,7 +331,10 @@ Terrain QA consolidation is complete as a documentation step.
 Do not begin model training or claim validated super-resolution
 until the following gates are addressed:
 
-1. Resolve source vertical-unit and height-convention compatibility.
+1. Resolve the TMC-2 orbit 1125 height-accuracy metadata and
+   establish product-level vertical compatibility. The nominal
+   1,737,400 m lunar reference surface is provisionally compatible,
+   but this alone does not pass the gate.
 2. Establish usable independent high-resolution reference data.
 3. Define spatially separated training, validation and test regions.
 4. Preserve source NoData, confidence and support masks.
