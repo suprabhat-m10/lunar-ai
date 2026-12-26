@@ -221,18 +221,27 @@ downstream model or map:
    but does not establish complete product-level vertical
    compatibility or absolute accuracy.
 2. The TMC-2 orbit 1125 XML reports height-accuracy standard
-   deviation of 2,191.0 m and RMSE of 3,001.180101 m. These
-   unusually large values remain unexplained and must not be
-   ignored, silently corrected or treated as typographical errors.
-3. The exact per-product vertical sample convention and the
-   meaning/applicability of those accuracy fields remain
-   unresolved for this acquisition.
-4. Planimetric accuracy may vary where lunar control is inadequate.
-5. Effective spatial resolution has not been independently
+   deviation of 2,191.0 m and RMSE of 3,001.180101 m. The SIS
+   defines these as product quality-check height-accuracy
+   statistics expressed in metres.
+3. The SIS does not specify the calculation procedure, validation
+   sample, reference elevations, or statistical population for
+   these fields. Their unusually large orbit 1125 values therefore
+   remain unexplained. They must not be ignored, silently corrected,
+   or treated as typographical errors.
+4. The XML value `reference_data_used=SELENE` identifies the
+   reference dataset used to refine system-level corners. The SIS
+   does not define it as the reference used to calculate the
+   height-accuracy statistics.
+5. The SIS warns that height accuracy may be poorer in areas with
+   inadequate lunar control points. This is a documented general
+   limitation, not proof of the cause of the orbit 1125 values.
+6. Planimetric accuracy may vary where lunar control is inadequate.
+7. Effective spatial resolution has not been independently
    established.
-6. Terrain metrics use stored elevation values and are not
+8. Terrain metrics use stored elevation values and are not
    calibrated physical hazard measurements.
-7. A 1 m output grid is a grid-spacing target, not proof of
+9. A 1 m output grid is a grid-spacing target, not proof of
    1 m observed spatial detail.
 
 ## 11. Independent reference data
@@ -259,6 +268,32 @@ The LROC README reports RMS differences of 2.63 m to 17.0 m
 against LOLA tracks across products/track comparisons. These
 differences combine errors from the LROC DTM and LOLA and are
 not a standalone accuracy estimate for this tile.
+
+### TMC-2 SIS accuracy metadata investigation
+
+The TMC-2 Archive Software Interface Specification (July 2020,
+pages 58–59) defines `product_accuracy_stdev_height` as the
+product quality-check height-accuracy standard deviation and
+`product_accuracy_rmse_height` as the corresponding RMSE.
+Both are expressed in metres.
+
+The SIS describes `reference_data_used` separately: it identifies
+the reference dataset used in refining system-level corners.
+For this product, the XML records `SELENE`. This field alone does
+not establish which reference elevations, control points, or
+validation observations were used to calculate the height-accuracy
+statistics.
+
+The inspected SIS sections do not specify the height-accuracy
+calculation procedure, validation sample, statistical population,
+or orbit-specific residuals. The SIS also warns that height
+accuracy may be poorer where lunar control points are inadequate.
+That warning is relevant context, but it does not establish the
+cause of the orbit 1125 metadata values.
+
+Consequently, the fields have a documented meaning and unit, but
+their numerical provenance and applicability to this acquisition
+remain unresolved.
 
 ### TMC-2 auxiliary archive investigation
 
