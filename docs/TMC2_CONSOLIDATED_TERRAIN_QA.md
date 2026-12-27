@@ -681,6 +681,31 @@ These are general product limitations, not orbit-specific findings. The availabl
 
 **Disposition:** retain the orbit 1125 height-accuracy metadata as an unexplained quality-check statistic. Do not interpret it as verified per-pixel vertical error, infer a processing defect, or apply a vertical correction. Independent vertical compatibility and validation remain blocked.
 
+### Published TMC-2 processing improvement evidence
+
+The 2023 LPSC paper by Suresh et al., *An Improved Approach for Digital Elevation Model Generation using Chandrayaan-2 Terrain Mapping Camera-2 (TMC-2) and Quality Assessment* (Abstract 1831), documents an important evolution in TMC-2 DEM processing.
+
+The paper reports that the earlier three-camera attitude-based geometry model could produce height errors exceeding 200 m at some points. It attributes this behaviour to uncertainty and sparse distribution of control points, which could make attitude-based modelling unreliable across long image strips.
+
+The improved approach refines orbital parameters using control points identified between the nadir image and reference imagery. The resulting orbital model is then shared across the fore, nadir and aft camera geometries for stereo intersection and height estimation.
+
+The paper specifies:
+- SELENE ortho-images as the planimetric reference and LOLA DEM elevations as the height reference for LCPs.
+- Irregular 3D point-cloud generation followed by surface interpolation at a 10 m grid interval.
+- Eight test orbits: 1136, 1261, 1336, 1439, 9982, 5617, 10522 and 10422.
+- LOLA-referenced height RMSE values for those tests ranging from 14 m to 66 m.
+
+Orbit 1125 is not among the eight listed test datasets. These results therefore cannot be transferred to orbit 1125.
+
+The paper establishes that TMC-2 processing methodology evolved and that the earlier geometry approach could produce substantial height errors. It does not identify the processing method used for the orbit 1125 product, establish that its `V6_1` job-ID suffix identifies a particular algorithm version, or explain its reported 3,001.180101 m height RMSE.
+
+The published lunar mean-radius vertical datum of 1,737,400 m is consistent with the datum description in the earlier TMC-2 methodology paper. This does not independently establish the orbit 1125 product's sample scaling or complete vertical compatibility.
+
+**Disposition:** treat the 2023 paper as general processing-lineage evidence only. Orbit 1125's actual processing method, control-point distribution, and product-specific height-check provenance remain unresolved.
+
+**Source:** Suresh et al., 2023, LPSC Abstract 1831:
+https://www.hou.usra.edu/meetings/lpsc2023/pdf/1831.pdf
+
 ### TMC-2 auxiliary archive investigation
 
 The archive-level `miscellaneous/readme.txt` identifies the
