@@ -612,6 +612,52 @@ limitation. Do not use their difference statistics as calibrated
 vertical-error metrics, validation targets or supervised
 training-pair evidence.
 
+### Cross-product TMC-2 height-accuracy metadata comparison
+
+A local scan of seven XML files found three products containing
+`product_accuracy_rmse_height` and `product_accuracy_stdev_height`:
+
+| Imaging orbit | Nominal resolution | Height standard deviation | Height RMSE |
+|---:|---:|---:|---:|
+| 1125 | 5 m | 2191.000000 m | 3001.180101 m |
+| 1745 | 10 m | 13.194649 m | 14.684333 m |
+| 1754 | 10 m | 10.223068 m | 10.292337 m |
+
+All three labels identify the products as Derived, use information
+model version 1.11.0.0, and report SELENE as `reference_data_used`.
+Their creation dates differ: orbit 1125 was created on 2023-02-07;
+orbits 1745 and 1754 were created in 2022.
+
+The labels also differ in nominal DEM resolution, raster dimensions,
+acquisition geometry, footprint, spacecraft altitude, attitude
+parameters, and processing job identifiers. Orbit 1125 reports
+79.21 km altitude, pitch -0.021462 degrees, yaw 180.000241 degrees
+and solar incidence 36.949127 degrees. The other two products report
+different values. These are product-specific acquisition and
+configuration differences, not demonstrated causes of the RMSE
+outlier. The job-ID suffixes V6_1 and V2_1 are not established
+software-version identifiers.
+
+The three products are not a controlled, like-for-like accuracy
+experiment: two are nominal 10 m products and orbit 1125 is nominal
+5 m, with different footprints and acquisition conditions. The
+comparison establishes that orbit 1125's reported height RMSE is a
+major metadata outlier among the three inspected labels. It does not
+establish why the outlier occurs, whether the other products are
+accurate, or whether their accuracy statistics were calculated using
+the same check-point population and method.
+
+A targeted search of the extracted archive found only the orbit 1125
+DEM and its XML label associated with its product identifier/job ID.
+The identifier appears only in that XML; no matching processing log
+or separate job-provenance record was found in the searched archive.
+
+**Status:** the orbit 1125 height-accuracy anomaly remains
+unexplained. Do not infer a processing-version defect, apply a
+vertical correction, or transfer the accuracy figures from other
+orbits to orbit 1125. Independent reference compatibility and
+product-specific vertical validation remain blocked.
+
 ### TMC-2 auxiliary archive investigation
 
 The archive-level `miscellaneous/readme.txt` identifies the
