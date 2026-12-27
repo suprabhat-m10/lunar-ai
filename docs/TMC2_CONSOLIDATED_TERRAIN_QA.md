@@ -550,6 +550,68 @@ Sources consulted (accessed 2026-12-27):
    Model (DEM) Co-registration*, PRL IPSC 2023, page 17:
    https://www.prl.res.in/ipsc2023/volume_of_abstract.pdf
 
+### Recovered TMC-2 / LOLA 118 m exploratory comparison
+
+The local shell history preserves the Python code used to generate
+`nov2019_qa/absolute_difference_118m.tif`,
+`nov2019_qa/common_valid_mask_118m.tif` and
+`nov2019_qa/discrepancy_classes_118m.tif`. The recovered procedure
+is documented here as an exploratory comparison, not as a validated
+vertical-accuracy assessment.
+
+The script:
+
+1. Reprojected the native orbit 1125 TMC-2 raster directly onto the
+   118.4505876 m LOLA raster grid using Rasterio
+   `reproject(..., resampling=Resampling.average)`. The destination
+   array was Float32 and initialized to NaN; source TMC-2 NoData
+   was passed to the reprojection operation.
+2. Read the matching LOLA raster's stored samples and applied its
+   GeoTIFF band scale and offset. The inspected raster reports scale
+   0.5 and offset 0, so the script calculated
+   `LOLA_value = stored_DN * 0.5 + 0`.
+3. Defined the common-valid mask using finite aggregated TMC-2
+   values and non-NoData LOLA samples.
+4. Subtracted converted LOLA values from aggregated TMC-2 values,
+   took the absolute value, and calculated the 50th, 90th and 95th
+   percentiles over the common-valid mask.
+5. Assigned four percentile-based screening classes: lowest 50%,
+   50th–90th percentile, 90th–95th percentile and highest 5%.
+
+The recovered code contains no explicit TMC-2 scale or offset
+conversion, vertical-datum transformation, bias removal, registration
+adjustment or LOLA confidence/interpolation-class filter. The mask
+therefore establishes only finite TMC-2 output and non-NoData LOLA
+samples; it does not establish that every included LOLA value is a
+direct altimetry observation or an independently validated reference.
+
+The LOLA scale/offset application is traceable to the metadata on the
+local matching LOLA GeoTIFF. This does not resolve the TMC-2 sample
+unit or height convention. In particular, the TMC-2 source label
+inspected for orbit 1125 does not specify a sample scale, offset,
+vertical datum or whether stored heights are elevations above the
+1,737,400 m reference sphere versus another radial convention.
+Consequently, the subtraction is not yet demonstrated to be
+dimensionally or vertically compatible. Its numerical differences
+must not be labelled as metres of TMC-2 elevation error, and the
+percentile thresholds must not be presented as accuracy grades.
+
+The raster tag description, "Coarse-scale discrepancy; not 5m
+accuracy", is consistent with this restriction. The comparison is
+on a coarser LOLA grid after average resampling; it does not measure
+native 5 m TMC-2 accuracy, validate 1 m output detail, or establish
+independent validation. The class raster is a relative ranking of
+the computed absolute differences only.
+
+The generation commands were recovered from the local Zsh history
+(history entries around lines 1536–1810); no standalone generator
+script or accompanying method record was found in the searched
+project, download and temporary directories. The outputs should
+therefore be retained as exploratory artifacts with this provenance
+limitation. Do not use their difference statistics as calibrated
+vertical-error metrics, validation targets or supervised
+training-pair evidence.
+
 ### TMC-2 auxiliary archive investigation
 
 The archive-level `miscellaneous/readme.txt` identifies the
