@@ -415,6 +415,67 @@ Consequently, the fields have a documented meaning and unit, but
 their numerical provenance and applicability to this acquisition
 remain unresolved.
 
+### Comparative product metadata and provenance audit
+
+A read-only comparison of three available derived TMC-2 DTM labels
+was completed on 2026-12-27:
+
+| Imaging orbit | Grid resolution | Height standard deviation | Height RMSE |
+|---|---:|---:|---:|
+| 1125 | 5 m | 2,191.000000 m | 3,001.180101 m |
+| 1745 | 10 m | 13.194649 m | 14.684333 m |
+| 1754 | 10 m | 10.223068 m | 10.292337 m |
+
+All three labels report `reference_data_used=SELENE`, ascending
+limb direction, Selenographic projection and Equatorial area.
+Their camera settings also match: gain g1, exposure e1, detector
+pixel width 7 micrometres, focal length 140 mm and line exposure
+duration 3.236 ms.
+
+Orbit 1125 differs in its job identifier, yaw metadata, yaw
+direction flag, spacecraft altitude and attitude values. The SIS
+defines `job_id` as a unique identifier assigned by the Data
+Processing Scheduler when a product is ingested, and
+`level0_dir_name` as the DP input Level-0 directory name.
+The identifier suffixes V6_1 and V2_1 must not be interpreted
+as software or algorithm versions without further documentation.
+
+The SIS defines `reference_data_used` as the reference dataset
+used in refining system-level corners. Its presence alongside
+the height-accuracy fields in Product_Parameters does not establish
+that it supplied the elevations used to calculate those statistics.
+
+The SIS describes the height standard deviation and RMSE as
+product quality-check statistics in metres, but does not document
+their calculation procedure, control/check-point population,
+independence, reference elevations or orbit-specific residuals.
+
+A local read-only audit of the downloaded raw archive and its ZIP
+members found no matching processing-job directories, logs,
+control-point listings or accuracy-residual reports for these
+three job identifiers. This finding is limited to the downloaded
+archive and does not establish that such records do not exist
+elsewhere.
+
+The SIS also describes approximately 2.5 km planimetric
+inaccuracy in cases where lunar control points cannot be
+automatically identified and products are generated using
+system-level knowledge. This is a horizontal-position limitation;
+it must not be used to explain or validate the 3,001.180101 m
+height RMSE reported for orbit 1125.
+
+The comparison confirms that orbit 1125 has anomalous reported
+height-accuracy statistics relative to the two inspected products.
+It does not establish the cause, demonstrate a raster defect,
+or justify an elevation correction, coordinate shift or raster
+reorientation.
+
+The numerical provenance and applicability of the orbit 1125
+height-accuracy fields therefore remain unresolved. Provider
+clarification or original processing and validation records are
+required before treating these statistics as verified absolute
+vertical accuracy.
+
 ### Published TMC-2 processing and LOLA reference context
 
 A 2021 Space Applications Centre (ISRO) conference paper,
