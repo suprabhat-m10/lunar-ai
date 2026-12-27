@@ -658,6 +658,29 @@ vertical correction, or transfer the accuracy figures from other
 orbits to orbit 1125. Independent reference compatibility and
 product-specific vertical validation remain blocked.
 
+### TMC-2 SIS interpretation of height-accuracy metadata
+
+The July 2020 TMC-2 Archive Software Interface Specification (SIS), section 59, defines:
+
+- `product_accuracy_stdev_height`: product quality-check height accuracy standard deviation, expressed in metres.
+- `product_accuracy_rmse_height`: product quality-check height accuracy RMSE, expressed in metres.
+
+The SIS does not specify the checkpoint population, reference elevation dataset, residual definition, statistical calculation procedure, or whether these checks are independent of the processing control points. Consequently, the orbit 1125 values (2,191.000000 m standard deviation and 3,001.180101 m RMSE) are documented product-quality metadata, but their statistical provenance remains unresolved.
+
+The SIS separately defines `reference_data_used` as the reference dataset used in refining system-level corners. Its value `SELENE` therefore does not establish that SELENE supplied the vertical checkpoints used for the height-accuracy fields.
+
+The SIS describes DEM generation as stereo image matching, Lunar Control Point (LCP) identification, resection, intersection, irregular DEM point generation, and interpolation to a regular DEM and corresponding orthoimage.
+
+Its limitations section states that:
+- Orbits are processed independently using automatic control-point identification from reference imagery.
+- Some control points may not be identified; system-level knowledge may then be used.
+- DEMs can contain artifacts, blunders, and interpolated values in bland or shadowed areas where image correlation fails.
+- Position and height accuracy may be poorer in areas with inadequate lunar control points.
+
+These are general product limitations, not orbit-specific findings. The available orbit 1125 label and archive do not establish that any particular limitation caused its reported RMSE.
+
+**Disposition:** retain the orbit 1125 height-accuracy metadata as an unexplained quality-check statistic. Do not interpret it as verified per-pixel vertical error, infer a processing defect, or apply a vertical correction. Independent vertical compatibility and validation remain blocked.
+
 ### TMC-2 auxiliary archive investigation
 
 The archive-level `miscellaneous/readme.txt` identifies the
