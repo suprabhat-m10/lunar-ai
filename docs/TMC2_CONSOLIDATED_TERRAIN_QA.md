@@ -415,6 +415,80 @@ Consequently, the fields have a documented meaning and unit, but
 their numerical provenance and applicability to this acquisition
 remain unresolved.
 
+### Published TMC-2 processing and LOLA reference context
+
+A 2021 Space Applications Centre (ISRO) conference paper,
+*Triplet Camera Based Digital Elevation Model Generation of Lunar
+Surface from Chandrayaan-2 Terrain Mapping Camera-2 (TMC-2) Imagery
+— Quality Improvements and Results*, describes the reference data
+used for Lunar Control Points (LCPs):
+
+- SELENE ortho-images provide the planimetric reference.
+- LOLA DEM provides the height reference.
+- LRO-WAC or Clementine may be used for LCP identification when
+  SELENE control points are unavailable.
+
+The paper describes five test orbits: 1731, 1755, 2032, 2048
+and 2060. Orbit 1125 is not among them. This establishes a
+published TMC-2 processing practice, not the control-point
+provenance or processing configuration of the orbit 1125 product.
+
+The paper also reports height RMS comparisons against LOLA for
+its five test orbits. These are results for those specific test
+datasets and must not be transferred to orbit 1125 or interpreted
+as the provenance of its XML accuracy fields.
+
+A 2023 PRL conference abstract, *Multi Sensor Lunar Digital
+Elevation Model (DEM) Co-registration*, describes comparison
+and 3D co-registration of 30 TMC-2 orbit strips against LOLA.
+It reports vertical accuracy improving from approximately 200 m
+to approximately 20 m in almost all analysed cases. The abstract
+identifies orbit determination, camera pointing and lunar control
+points among the sources of geometric error.
+
+These results reinforce the need to distinguish an original
+TMC-2 DEM from a LOLA-co-registered product. They do not establish
+whether orbit 1125 was included, whether its archived DEM was
+subsequently co-registered, or whether the XML accuracy statistics
+refer to pre-registration or post-registration measurements.
+
+### Vertical-control independence implications
+
+The published TMC-2 workflow uses LOLA elevations as LCP height
+reference. The BOOSTIMPCT1 LROC product also reports comparisons
+against LOLA tracks and has LOLA-related vertical-control context.
+Consequently, independent stereo-image acquisition does not by
+itself establish independent vertical control.
+
+The exact LOLA observations, control-point locations, adjustment
+parameters and processing lineage for the two products have not
+been established. Shared vertical control is therefore a plausible
+correlation risk, not a demonstrated identity of control points.
+
+For future comparisons:
+
+- Treat LROC stereo imagery as a potentially independent source
+  of image-derived terrain morphology, subject to its own
+  confidence mask and processing limitations.
+- Do not describe TMC-2 and LROC absolute elevations as
+  statistically independent until their vertical-control
+  provenance is checked.
+- Keep absolute-elevation validation and supervised training-pair
+  generation blocked until product-level vertical compatibility
+  and reference independence are adequately established.
+
+Sources consulted (accessed 2026-12-27):
+
+1. Suresh et al., 2021, *Triplet Camera Based Digital Elevation
+   Model Generation of Lunar Surface from Chandrayaan-2 TMC-2
+   Imagery — Quality Improvements and Results*,
+   52nd Lunar and Planetary Science Conference, abstract 1397:
+   https://www.hou.usra.edu/meetings/lpsc2021/pdf/1397.pdf
+
+2. Abdullah et al., 2023, *Multi Sensor Lunar Digital Elevation
+   Model (DEM) Co-registration*, PRL IPSC 2023, page 17:
+   https://www.prl.res.in/ipsc2023/volume_of_abstract.pdf
+
 ### TMC-2 auxiliary archive investigation
 
 The archive-level `miscellaneous/readme.txt` identifies the
