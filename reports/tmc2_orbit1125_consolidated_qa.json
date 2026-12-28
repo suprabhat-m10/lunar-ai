@@ -1,0 +1,596 @@
+{
+  "report_type": "TMC-2 consolidated terrain quality assessment",
+  "created_utc": "2026-12-27T17:18:59.263014+00:00",
+  "status": "PASS",
+  "source": {
+    "path": "~/Downloads/LunarAI-ISRO-raw/extracted/tmc2/data/derived/20191125/ch2_tmc_ndn_20191125T0749024692_d_dtm_d18.tif",
+    "width": 5371,
+    "height": 162294,
+    "total_pixels": 871681074,
+    "valid_pixels": 526400026,
+    "nodata_pixels": 345281048,
+    "valid_fraction": 0.6038906220418868,
+    "nodata_fraction": 0.3961093779581132,
+    "dtype": "int16",
+    "nodata_value": -32768.0,
+    "crs": "GEOGCS[\"SelenoGraphic\",DATUM[\"Moon Spheroid\",SPHEROID[\"Moon Spheroid\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST]]",
+    "vertical_units": "UNRESOLVED"
+  },
+  "validation": {
+    "valid_pixels_match": true,
+    "total_pixels_match": true,
+    "valid_fraction_match": true,
+    "nodata_count_consistent": true,
+    "all_proximity_counts_within_valid_support": true,
+    "edge_count_within_valid_support": true,
+    "terrain_synthetic_tests_pass": true,
+    "per_pixel_window_support_validated": true
+  },
+  "terrain_metrics": {
+    "gradient": {
+      "method": "Mask-aware 3x3 Horn gradient; east-west spacing varies with lunar latitude.",
+      "units": "Stored elevation units per horizontal metre; not calibrated slope.",
+      "support_count": 526064467,
+      "histogram": {
+        "count": 526064467,
+        "bin_width": 0.001,
+        "percentiles": {
+          "50": {
+            "bin_lower": 0.17400000000000002,
+            "bin_upper_exclusive": 0.17500000000000002,
+            "rank": 263032234
+          },
+          "75": {
+            "bin_lower": 0.28400000000000003,
+            "bin_upper_exclusive": 0.28500000000000003,
+            "rank": 394548351
+          },
+          "90": {
+            "bin_lower": 0.447,
+            "bin_upper_exclusive": 0.448,
+            "rank": 473458021
+          },
+          "95": {
+            "bin_lower": 0.596,
+            "bin_upper_exclusive": 0.597,
+            "rank": 499761244
+          },
+          "98": {
+            "bin_lower": 0.8250000000000001,
+            "bin_upper_exclusive": 0.8260000000000001,
+            "rank": 515543178
+          },
+          "99": {
+            "bin_lower": 1.0170000000000001,
+            "bin_upper_exclusive": 1.018,
+            "rank": 520803823
+          },
+          "99.5": {
+            "bin_lower": 1.212,
+            "bin_upper_exclusive": 1.213,
+            "rank": 523434145
+          },
+          "99.9": {
+            "bin_lower": 1.685,
+            "bin_upper_exclusive": 1.686,
+            "rank": 525538403
+          },
+          "99.99": {
+            "bin_lower": 2.771,
+            "bin_upper_exclusive": 2.7720000000000002,
+            "rank": 526011861
+          }
+        },
+        "maximum_exact": 49.32342214951533,
+        "histogram_discarded_count": 0,
+        "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals."
+      },
+      "threshold_counts_strictly_greater_than": {
+        "0.25": 159223843,
+        "0.5": 40876184,
+        "1.0": 5572457,
+        "2.0": 215015,
+        "3.0": 39494
+      }
+    },
+    "local_relief": {
+      "method": "Square-window local maximum minus local minimum; complete valid window required.",
+      "units": "Stored elevation units",
+      "scales": {
+        "3": {
+          "count": 526064467,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 2.0,
+              "bin_upper_exclusive": 3.0,
+              "rank": 263032234
+            },
+            "75": {
+              "bin_lower": 4.0,
+              "bin_upper_exclusive": 5.0,
+              "rank": 394548351
+            },
+            "90": {
+              "bin_lower": 6.0,
+              "bin_upper_exclusive": 7.0,
+              "rank": 473458021
+            },
+            "95": {
+              "bin_lower": 7.0,
+              "bin_upper_exclusive": 8.0,
+              "rank": 499761244
+            },
+            "99": {
+              "bin_lower": 13.0,
+              "bin_upper_exclusive": 14.0,
+              "rank": 520803823
+            }
+          },
+          "maximum_exact": 607.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 526064467
+        },
+        "5": {
+          "count": 525728945,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 4.0,
+              "bin_upper_exclusive": 5.0,
+              "rank": 262864473
+            },
+            "75": {
+              "bin_lower": 7.0,
+              "bin_upper_exclusive": 8.0,
+              "rank": 394296709
+            },
+            "90": {
+              "bin_lower": 11.0,
+              "bin_upper_exclusive": 12.0,
+              "rank": 473156051
+            },
+            "95": {
+              "bin_lower": 14.0,
+              "bin_upper_exclusive": 15.0,
+              "rank": 499442498
+            },
+            "99": {
+              "bin_lower": 23.0,
+              "bin_upper_exclusive": 24.0,
+              "rank": 520471656
+            }
+          },
+          "maximum_exact": 753.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 525728945
+        },
+        "11": {
+          "count": 524722550,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 10.0,
+              "bin_upper_exclusive": 11.0,
+              "rank": 262361275
+            },
+            "75": {
+              "bin_lower": 16.0,
+              "bin_upper_exclusive": 17.0,
+              "rank": 393541913
+            },
+            "90": {
+              "bin_lower": 25.0,
+              "bin_upper_exclusive": 26.0,
+              "rank": 472250295
+            },
+            "95": {
+              "bin_lower": 32.0,
+              "bin_upper_exclusive": 33.0,
+              "rank": 498486423
+            },
+            "99": {
+              "bin_lower": 46.0,
+              "bin_upper_exclusive": 47.0,
+              "rank": 519475325
+            }
+          },
+          "maximum_exact": 763.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 524722550
+        },
+        "21": {
+          "count": 523045638,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 18.0,
+              "bin_upper_exclusive": 19.0,
+              "rank": 261522819
+            },
+            "75": {
+              "bin_lower": 30.0,
+              "bin_upper_exclusive": 31.0,
+              "rank": 392284229
+            },
+            "90": {
+              "bin_lower": 49.0,
+              "bin_upper_exclusive": 50.0,
+              "rank": 470741075
+            },
+            "95": {
+              "bin_lower": 62.0,
+              "bin_upper_exclusive": 63.0,
+              "rank": 496893357
+            },
+            "99": {
+              "bin_lower": 82.0,
+              "bin_upper_exclusive": 83.0,
+              "rank": 517815182
+            }
+          },
+          "maximum_exact": 785.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 523045638
+        },
+        "51": {
+          "count": 518016919,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 42.0,
+              "bin_upper_exclusive": 43.0,
+              "rank": 259008460
+            },
+            "75": {
+              "bin_lower": 71.0,
+              "bin_upper_exclusive": 72.0,
+              "rank": 388512690
+            },
+            "90": {
+              "bin_lower": 119.0,
+              "bin_upper_exclusive": 120.0,
+              "rank": 466215228
+            },
+            "95": {
+              "bin_lower": 150.0,
+              "bin_upper_exclusive": 151.0,
+              "rank": 492116074
+            },
+            "99": {
+              "bin_lower": 193.0,
+              "bin_upper_exclusive": 194.0,
+              "rank": 512836750
+            }
+          },
+          "maximum_exact": 820.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 518016919
+        },
+        "101": {
+          "count": 509640608,
+          "bin_width": 1.0,
+          "percentiles": {
+            "50": {
+              "bin_lower": 79.0,
+              "bin_upper_exclusive": 80.0,
+              "rank": 254820304
+            },
+            "75": {
+              "bin_lower": 135.0,
+              "bin_upper_exclusive": 136.0,
+              "rank": 382230456
+            },
+            "90": {
+              "bin_lower": 230.0,
+              "bin_upper_exclusive": 231.0,
+              "rank": 458676548
+            },
+            "95": {
+              "bin_lower": 294.0,
+              "bin_upper_exclusive": 295.0,
+              "rank": 484158578
+            },
+            "99": {
+              "bin_lower": 379.0,
+              "bin_upper_exclusive": 380.0,
+              "rank": 504544202
+            }
+          },
+          "maximum_exact": 931.0,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals.",
+          "complete_window_count": 509640608
+        }
+      }
+    },
+    "plane_detrended_roughness": {
+      "method": "Least-squares local plane; population standard deviation of residuals; complete valid square window required.",
+      "units": "Stored elevation units",
+      "scales": {
+        "11": {
+          "count": 524722550,
+          "bin_width": 0.1,
+          "percentiles": {
+            "50": {
+              "bin_lower": 1.0,
+              "bin_upper_exclusive": 1.1,
+              "rank": 262361275
+            },
+            "75": {
+              "bin_lower": 1.3,
+              "bin_upper_exclusive": 1.4000000000000001,
+              "rank": 393541913
+            },
+            "90": {
+              "bin_lower": 1.9000000000000001,
+              "bin_upper_exclusive": 2.0,
+              "rank": 472250295
+            },
+            "95": {
+              "bin_lower": 2.4000000000000004,
+              "bin_upper_exclusive": 2.5,
+              "rank": 498486423
+            },
+            "99": {
+              "bin_lower": 3.8000000000000003,
+              "bin_upper_exclusive": 3.9000000000000004,
+              "rank": 519475325
+            }
+          },
+          "maximum_exact": 192.9418095581119,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals."
+        },
+        "21": {
+          "count": 523045638,
+          "bin_width": 0.1,
+          "percentiles": {
+            "50": {
+              "bin_lower": 1.6,
+              "bin_upper_exclusive": 1.7000000000000002,
+              "rank": 261522819
+            },
+            "75": {
+              "bin_lower": 2.1,
+              "bin_upper_exclusive": 2.2,
+              "rank": 392284229
+            },
+            "90": {
+              "bin_lower": 3.1,
+              "bin_upper_exclusive": 3.2,
+              "rank": 470741075
+            },
+            "95": {
+              "bin_lower": 4.0,
+              "bin_upper_exclusive": 4.1000000000000005,
+              "rank": 496893357
+            },
+            "99": {
+              "bin_lower": 6.2,
+              "bin_upper_exclusive": 6.300000000000001,
+              "rank": 517815182
+            }
+          },
+          "maximum_exact": 167.9998030345949,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals."
+        },
+        "51": {
+          "count": 518016919,
+          "bin_width": 0.1,
+          "percentiles": {
+            "50": {
+              "bin_lower": 2.6,
+              "bin_upper_exclusive": 2.7,
+              "rank": 259008460
+            },
+            "75": {
+              "bin_lower": 3.5,
+              "bin_upper_exclusive": 3.6,
+              "rank": 388512690
+            },
+            "90": {
+              "bin_lower": 5.0,
+              "bin_upper_exclusive": 5.1000000000000005,
+              "rank": 466215228
+            },
+            "95": {
+              "bin_lower": 6.2,
+              "bin_upper_exclusive": 6.300000000000001,
+              "rank": 492116074
+            },
+            "99": {
+              "bin_lower": 9.5,
+              "bin_upper_exclusive": 9.600000000000001,
+              "rank": 512836750
+            }
+          },
+          "maximum_exact": 272.15490270763945,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals."
+        },
+        "101": {
+          "count": 509640608,
+          "bin_width": 0.1,
+          "percentiles": {
+            "50": {
+              "bin_lower": 4.5,
+              "bin_upper_exclusive": 4.6000000000000005,
+              "rank": 254820304
+            },
+            "75": {
+              "bin_lower": 6.2,
+              "bin_upper_exclusive": 6.300000000000001,
+              "rank": 382230456
+            },
+            "90": {
+              "bin_lower": 8.6,
+              "bin_upper_exclusive": 8.700000000000001,
+              "rank": 458676548
+            },
+            "95": {
+              "bin_lower": 10.700000000000001,
+              "bin_upper_exclusive": 10.8,
+              "rank": 484158578
+            },
+            "99": {
+              "bin_lower": 16.7,
+              "bin_upper_exclusive": 16.8,
+              "rank": 504544202
+            }
+          },
+          "maximum_exact": 192.8014578464646,
+          "histogram_discarded_count": 0,
+          "percentile_method": "Nearest-rank; dynamically extended histogram with no fixed upper limit; no values discarded; percentiles reported as bin intervals."
+        }
+      }
+    }
+  },
+  "nodata_and_edge_quality": {
+    "proximity": {
+      "3": {
+        "valid": 526400026,
+        "near_nodata": 330729
+      },
+      "5": {
+        "valid": 526400026,
+        "near_nodata": 661460
+      },
+      "11": {
+        "valid": 526400026,
+        "near_nodata": 1653681
+      },
+      "21": {
+        "valid": 526400026,
+        "near_nodata": 3307326
+      },
+      "51": {
+        "valid": 526400026,
+        "near_nodata": 8267257
+      },
+      "101": {
+        "valid": 526400026,
+        "near_nodata": 16529883
+      }
+    },
+    "raster_edge": {
+      "valid": 526400026,
+      "edge": 400894
+    },
+    "method": "Chunked Euclidean distance to NoData; raster boundary proximity",
+    "limitations": [
+      "Proximity counts are not terrain hazard labels.",
+      "Distances are in pixels, not metres.",
+      "This report does not establish vertical accuracy.",
+      "A halo limits cross-chunk influence; global edge behavior must be checked."
+    ]
+  },
+  "per_pixel_window_support": {
+    "method": "OpenCV rectangular morphological erosion",
+    "definition": "All cells in the complete square neighbourhood must be valid source cells. Outside-raster cells are invalid.",
+    "output": "/tmp/tmc2_terrain_support/tmc2_window_support_qa.tif",
+    "output_dtype": "uint8",
+    "output_nodata": 255,
+    "window_sizes": [
+      3,
+      5,
+      11,
+      21,
+      51,
+      101
+    ],
+    "bit_definitions": {
+      "0": 3,
+      "1": 5,
+      "2": 11,
+      "3": 21,
+      "4": 51,
+      "5": 101
+    },
+    "total_pixels": 871681074,
+    "valid_source_pixels": 526400026,
+    "supported_pixel_counts": {
+      "3": 526064467,
+      "5": 525728945,
+      "11": 524722550,
+      "21": 523045638,
+      "51": 518016919,
+      "101": 509640608
+    },
+    "supported_fraction_of_valid": {
+      "3": 0.9993625399251025,
+      "5": 0.9987251501389554,
+      "11": 0.9968133056285221,
+      "21": 0.9936276826855628,
+      "51": 0.9840746455434256,
+      "101": 0.96816220142056
+    },
+    "synthetic_chunk_test_mismatches": 0,
+    "source_modified": false,
+    "validation": {
+      "dimensions_match": true,
+      "crs_match": true,
+      "transform_match": true,
+      "support_dtype_uint8": true,
+      "support_nodata_255": true,
+      "source_valid_pixels_match": true,
+      "support_nodata_count_match": true,
+      "source_output_validity_match": true,
+      "support_values_within_bit_range": true,
+      "all_support_counts_match_report": true,
+      "support_windows_are_nested": true,
+      "synthetic_chunk_tests_pass": true,
+      "source_dem_unmodified": true
+    }
+  },
+  "scientific_provenance_warnings": [
+    {
+      "issue": "Vertical elevation calibration",
+      "detail": "GeoTIFF band units are unspecified; scale is 1 and offset is 0. Elevations must not be labelled metres without independent calibration provenance."
+    },
+    {
+      "issue": "Orbit-1125 accuracy metadata",
+      "detail": "Associated metadata reports SELENE reference data, height standard deviation 2191.0 m and RMSE 3001.180101 m. The statistical reference, sample population and calculation procedure remain unverified. These values are not an independently validated accuracy estimate."
+    },
+    {
+      "issue": "Interpretation of terrain metrics",
+      "detail": "Gradient, local relief and roughness are descriptive terrain metrics. They are not calibrated slope angles, hazard labels or independent elevation truth."
+    },
+    {
+      "issue": "Per-pixel confidence",
+      "detail": "The per-pixel window-support raster records complete valid neighbourhood availability. It is a support mask, not a calibrated confidence, accuracy or hazard probability raster. Independent per-pixel uncertainty assessment remains outstanding."
+    }
+  ],
+  "terrain_interpretation_limits": [
+    "Stored vertical units and calibration are unspecified.",
+    "Gradient values are not calibrated slope angles.",
+    "Relief and detrended roughness are terrain descriptors, not hazard labels.",
+    "The output remains on the native TMC-2 grid; no resampling or super-resolution is performed.",
+    "No per-pixel metric rasters are written by this assessment."
+  ],
+  "synthetic_tests": {
+    "least_squares_comparisons": 6,
+    "maximum_absolute_difference": 6.848877021070621e-10,
+    "chunked_support_scales": [
+      3,
+      5,
+      11,
+      21,
+      51,
+      101
+    ],
+    "horn_gradient_maximum_absolute_error": 0.0,
+    "status": "PASS"
+  },
+  "original_reports": {
+    "terrain_metrics": "reports/tmc2_orbit1125_terrain_metrics.json",
+    "nodata_quality": "reports/tmc2_orbit1125_nodata_quality.json",
+    "window_support": "/tmp/tmc2_terrain_support/tmc2_window_support_report.json"
+  }
+}

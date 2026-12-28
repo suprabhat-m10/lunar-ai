@@ -1,0 +1,44 @@
+{
+  "source": "/Users/suprabhatmanoorkar/Downloads/LunarAI-ISRO-raw/extracted/tmc2/data/derived/20191125/ch2_tmc_ndn_20191125T0749024692_d_dtm_d18.tif",
+  "method": "Chunked Euclidean distance to NoData; raster boundary proximity",
+  "total_pixels": 871681074,
+  "valid_pixels": 526400026,
+  "valid_fraction": 0.6038906220418868,
+  "nodata_fraction": 0.3961093779581132,
+  "proximity": {
+    "3": {
+      "valid": 526400026,
+      "near_nodata": 330729
+    },
+    "5": {
+      "valid": 526400026,
+      "near_nodata": 661460
+    },
+    "11": {
+      "valid": 526400026,
+      "near_nodata": 1653681
+    },
+    "21": {
+      "valid": 526400026,
+      "near_nodata": 3307326
+    },
+    "51": {
+      "valid": 526400026,
+      "near_nodata": 8267257
+    },
+    "101": {
+      "valid": 526400026,
+      "near_nodata": 16529883
+    }
+  },
+  "raster_edge": {
+    "valid": 526400026,
+    "edge": 400894
+  },
+  "limitations": [
+    "Proximity counts are not terrain hazard labels.",
+    "Distances are in pixels, not metres.",
+    "This report does not establish vertical accuracy.",
+    "A halo limits cross-chunk influence; global edge behavior must be checked."
+  ]
+}
