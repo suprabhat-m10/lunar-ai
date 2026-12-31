@@ -1,0 +1,19 @@
+Date: 2026-12-31
+Project: Lunar AI
+Task: OHRC stereo rectification diagnostic
+
+Common valid pixels: 1243100
+Common overlap fraction: 0.3756990901439057
+
+Output:
+rectified_red_cyan_overlay.png
+
+Interpretation:
+Shared valid image coverage identified.
+Stereo reconstruction accuracy not established.
+This diagnostic does not establish 1 m ground truth.
+
+Next priority:
+Follow LunarAI_6Day_Plan.md.
+Prioritize 5 m to 1 m image alignment,
+paired dataset generation and actual training.
